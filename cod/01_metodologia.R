@@ -97,6 +97,7 @@ tendencias <- series_anuales |>
   filter(año <= 2019) |>
   summarise(intercepto = coef(lm(log(tasa) ~ año))[1],
             pendiente  = coef(lm(log(tasa) ~ año))[2],
+            r2 = summary(lm(log(tasa) ~ año))$r.squared,
             .by = c(sexo, causa)) |>
   mutate(cambio_anual = 100 * (exp(pendiente) - 1))
 
@@ -121,17 +122,19 @@ dif_post <- comparacion |>
             .by = c(sexo, causa))
 
 tabla_tendencias <- tendencias |>
-  select(sexo, causa, cambio_anual) |>
+  select(sexo, causa, cambio_anual, r2) |>
   left_join(dif_post, by = c("sexo", "causa")) |>
   mutate(frente_total = cambio_anual - cambio_anual[causa == "Total"],
          .by = sexo) |>
   pivot_wider(names_from = sexo,
-              values_from = c(cambio_anual, frente_total, dif)) |>
+              values_from = c(cambio_anual, frente_total, dif, r2)) |>
   mutate(causa = factor(causa, levels = c(causas_5, "Total")),
-         across(-causa, \(x) round(x, 1))) |>
+         across(-c(causa, r2_F, r2_M), \(x) round(x, 1)),
+         across(c(r2_F, r2_M), \(x) round(x, 3))) |>
   arrange(causa) |>
   select(causa, cambio_anual_F, cambio_anual_M,
-         frente_total_F, frente_total_M, dif_F, dif_M)
+         frente_total_F, frente_total_M, dif_F, dif_M,
+         r2_F, r2_M)
 
 # Datos para los gráficos y tablas -----------------------------------------
 

@@ -185,7 +185,7 @@ $$
 
 donde $D_{t,x}$ y $P_{t,x}$ son las defunciones y la población del grupo quinquenal de edad $x$, y $w_x$ es la proporción de la población total de 2019 en ese grupo (población estándar). Así, $T_t$ es la mortalidad por 100 000 habitantes que habría si la estructura por edad fuera siempre la de 2019. Se excluyen las `r miles(n_edad_999)` defunciones con edad ignorada.
 
-Con los datos de 2005 a 2019 se ajustó, para cada causa y sexo, la regresión $\ln(T_t) = a + b\,t$. El logaritmo permite medir los cambios en términos relativos y comparar causas con tasas muy distintas; el cambio anual promedio es $100\,(e^{b} - 1)$ %. Lo mismo se hizo con la tasa de todas las causas, que sirve de referencia: una causa gana peso si su tasa crece más rápido, o baja más lento, que la del total. Por último, se calcularon las tasas esperadas para 2020–2024 si la tendencia se hubiera mantenido, $\widehat{T}_t = e^{\,a + b\,t}$, y su diferencia con las observadas, $100\,(T_t/\widehat{T}_t - 1)$ %, de forma análoga al cálculo del exceso de mortalidad. Todo el análisis se realizó en R con el paquete `tidyverse`.
+Con los datos de 2005 a 2019 se ajustó, por causa y sexo, la regresión $\ln(T_t)=a+bt$. El cambio anual promedio es $100(e^b-1)$ %. La bondad de ajuste se evaluó mediante el coeficiente de determinación ($R^2$), que mide la proporción de variabilidad del logaritmo de las tasas explicada por el año. Una causa gana peso relativo si su tasa crece más rápido o baja más lento que la del total. Se calcularon las tasas esperadas para 2020–2024, $\widehat{T}_t=e^{a+bt}$, y su diferencia porcentual con las observadas, $100(T_t/\widehat{T}_t-1)$ %. El análisis se realizó en R con el paquete `tidyverse`.
 
 # Resultados
 
@@ -209,7 +209,7 @@ participacion |>
 #| label: fig-respiratorias
 #| fig-cap: "Evolución de la participación porcentual de las principales causas de muerte en Costa Rica, 2005–2024. Fuente: elaboración propia con datos del INEC (2025)."
 #| fig-width: 6.5
-#| fig-height: 3.6
+#| fig-height: 3.0
 #| fig-pos: "H"
 
 respiratorias <- porcentaje_anual |> filter(causa == "Respiratorias")
@@ -249,7 +249,7 @@ Por otra parte, en 2024 las enfermedades circulatorias alcanzaron el 27,9 %, sup
 #| fig-cap: "Evolución de la participación porcentual de las principales causas de muerte según sexo, Costa Rica, 2005–2024. La zona gris marca la pandemia (2020–2021). Fuente: elaboración propia con datos del INEC (2025)."
 #| fig-width: 6.5
 #| fig-height: 3.7
-#| fig-pos: "H"
+#| fig-pos: "!http"
 
 externas <- porcentaje_sexo |> filter(causa == "Externas")
 
@@ -295,6 +295,8 @@ En 2005, las causas externas representaron el 17,2 % de las defunciones masculin
 
 Por otra parte, en 2024 las enfermedades circulatorias representaron el 29,6 % de las defunciones femeninas y el 26,6 % de las masculinas, mientras que el cáncer concentró el 22,7 % y el 19,7 %, respectivamente. Esto muestra que, aunque ambas categorías predominan en los dos grupos, tienen una participación relativa mayor entre las mujeres.
 
+\newpage
+
 ### Participación de las principales causas de muerte según grupo de edad
 
 ```{r}
@@ -332,6 +334,7 @@ En cambio, las enfermedades circulatorias tuvieron después de la pandemia una p
 
 Estas cifras describen la composición de las defunciones dentro de cada grupo de edad y no su riesgo de morir, ya que no consideran el tamaño de la población de cada grupo.
 
+
 ## Evolución de las causas de muerte
 
 ### Comparación de tasas observadas frente a la tendencia esperada
@@ -343,6 +346,7 @@ A partir de los modelos de regresión log-lineal descritos en la metodología y 
 #| fig-cap: "Tasas de mortalidad estandarizadas por edad observadas y tendencia esperada (2020–2024) según causa y sexo en Costa Rica. Fuente: elaboración propia con datos del INEC (2024, 2025)."
 #| fig-width: 6.8
 #| fig-height: 4.6
+#| fig-pos: "H"
 
 colores_serie <- c(
   "Hombres - Observado" = "#1F77B4",
@@ -396,39 +400,51 @@ Al comparar lo que realmente ocurrió frente a las tendencias proyectadas para 2
 
 1. **La aparente contradicción en las muertes respiratorias e infecciosas:**
    A simple vista resulta contradictorio que, durante una pandemia provocada por un virus respiratorio, las muertes registradas por causas respiratorias e infecciosas hayan caído en lugar de subir. Una parte de la explicación está en la forma en que se construyeron los datos: como se indicó en la limpieza, las defunciones por COVID-19 se separaron en un grupo propio, y es posible que parte de esas muertes, en otras circunstancias, se hubieran registrado como afecciones respiratorias o infecciosas. Sin embargo, los datos utilizados en este estudio no permiten determinar si las restricciones sanitarias y las medidas de higiene influyeron en la reducción de las defunciones por estas causas.
-   Lo llamativo es que, una vez superada la fase crítica de la pandemia (2022–2024), la mortalidad respiratoria no regresó a la tendencia que traía antes de 2020. Tanto en hombres como en mujeres quedó muy por debajo de lo esperado: en 2024 la tasa fue de 41,5 por 100 000 hombres frente a 52,5 esperada, y de 25,9 por 100 000 mujeres frente a 37,7. Esto sugiere que la pandemia dejó un cambio que todavía no se estabiliza.
+   Lo llamativo es que, una vez superada la fase crítica de la pandemia (2022–2024), la mortalidad respiratoria no regresó a la tendencia que traía antes de 2020. Tanto en hombres como en mujeres quedó muy por debajo de lo esperado: en 2024 la tasa fue de 41,5 por 100 000 hombres frente a 52,5 esperada, y de 25,9 por 100 000 mujeres frente a 37,7. Esta desviación debe interpretarse considerando el bajo ajuste de la tendencia histórica.
 
 2. **La ruptura de las tendencias históricas y las diferencias entre sexos:**
    Después de 2021 se observa una ruptura en casi todas las tendencias que el país mantenía desde 2005. Por un lado, la mortalidad circulatoria superó lo esperado en ambos sexos a partir de 2021, y en 2024 quedó 18,4 % por encima en hombres y 23,9 % en mujeres. Por otro lado, las causas externas reflejan la brecha más marcada entre sexos: la tasa de las mujeres se mantuvo baja y estable durante todo el periodo (entre 20 y 26 por 100 000), mientras que la de los hombres pasó de 78,6 por 100 000 en 2020 a 103,1 en 2024, por encima de la tendencia previa.
-   En contraste, el cáncer fue la causa con el comportamiento más predecible: las tasas observadas siguieron prácticamente la tendencia estimada en ambos sexos.
+   En contraste, las tasas observadas de cáncer se mantuvieron cerca de la tendencia estimada en ambos sexos.
 
 ### Tendencia previa y desviación posterior a la pandemia
 
 ```{r}
 #| label: tbl-tendencias
-#| tbl-cap: "Cambio anual promedio 2005–2019 de la tasa estandarizada por edad (%), diferencia con el cambio anual de la tasa total (puntos porcentuales) y diferencia entre tasas observadas y esperadas en 2022–2024 (%), según causa y sexo. Costa Rica. Fuente: elaboración propia con datos del INEC (2024, 2025)."
+#| tbl-cap: "Cambio anual 2005–2019 (%), diferencia frente al total (p.p.), desviación respecto a lo esperado en 2022–2024 (%) y bondad de ajuste ($R^2$), según causa y sexo. Costa Rica. Fuente: elaboración propia con datos del INEC (2024, 2025)."
 
 tabla_tendencias |>
-  mutate(across(-causa, \(x) pct(round(x, 1)))) |>
-  knitr::kable(col.names = c("Causa", rep(c("Mujeres", "Hombres"), 3)),
-               align = c("l", rep("r", 6))) |>
-  kableExtra::add_header_above(c(" " = 1, "Cambio anual" = 2,
-                                 "Frente al total" = 2,
-                                 "Observado vs. esperado" = 2))
+  mutate(
+    across(-c(causa, r2_F, r2_M), \(x) pct(round(x, 1))),
+    across(c(r2_F, r2_M), \(x) formatC(
+      x, format = "f", digits = 3, decimal.mark = ","
+    ))
+  ) |>
+  knitr::kable(
+    col.names = c("Causa", rep(c("Muj.", "Hom."), 4)),
+    align = c("l", rep("r", 8))
+  ) |>
+  kableExtra::add_header_above(
+    c(" " = 1,
+      "Cambio anual" = 2,
+      "Frente al total" = 2,
+      "Obs. vs. esp." = 2,
+      "$R^2$" = 2),
+    escape = FALSE
+  )
 ```
 
-La @tbl-tendencias resume, para cada causa y sexo, el cambio anual promedio de la tasa estandarizada, estimado con la serie 2005–2019, y la diferencia entre las tasas observadas y esperadas en 2022–2024, una vez superada la fase crítica de la pandemia. Antes de 2020, una causa ganaba peso si su tasa bajaba más lento que la del total.
+La @tbl-tendencias resume las tendencias de 2005–2019, su bondad de ajuste y las desviaciones observadas en 2022–2024. Las circulatorias presentan el mayor ajuste ($R^2$ superior a 0,92 en ambos sexos), mientras que las respiratorias y las causas externas e infecciosas en hombres muestran un ajuste bajo.
 
-Al controlar por el tamaño y la edad de la población, la mortalidad total bajaba antes de la pandemia (−1,0 % anual en mujeres y −0,9 % en hombres). Por lo tanto, el crecimiento cercano al 3 % anual en el número de defunciones se explica por el aumento y el envejecimiento de la población, y no por un mayor riesgo de morir. Las respiratorias eran la causa que más peso ganaba: su tasa bajaba solo 0,4 % anual en mujeres y 0,7 % en hombres, 0,6 y 0,2 puntos porcentuales menos que el total. El cáncer bajaba a un ritmo cercano al del total (−0,8 % y −1,2 %), mientras que las circulatorias perdían peso con claridad (−2,6 % y −2,2 %). Las externas y las infecciosas bajaban más lento que el total en hombres y más rápido en mujeres.
+Antes de la pandemia, la mortalidad total estandarizada disminuía (−1,0 % anual en mujeres y −0,9 % en hombres), pese al crecimiento cercano al 3 % anual de las defunciones, asociado al aumento y envejecimiento poblacional. Las respiratorias ganaban peso relativo, especialmente en mujeres, aunque su bajo $R^2$ (0,051 y 0,175) limita esta interpretación. El cáncer disminuía a un ritmo cercano al total, mientras que las circulatorias perdían peso con un alto ajuste. Las externas y las infecciosas disminuían más lentamente que el total en hombres y más rápidamente en mujeres.
 
-Después de 2021 el patrón se invirtió. La tasa respiratoria quedó 27,3 % (mujeres) y 20,9 % (hombres) por debajo de lo esperado, mientras que las circulatorias y las externas lo superaron (20,9 % y 13,3 % en mujeres; 15,1 % y 17,1 % en hombres), por encima de la desviación del total (11,0 % y 12,1 %). El cáncer se mantuvo cerca de su tendencia (−0,6 % y −1,6 %). Es decir, la causa que más peso ganaba antes de la pandemia fue la que más lo perdió, mientras que las circulatorias, que lo perdían, lo recuperaron.
+Después de 2021, las tasas respiratorias quedaron 27,3 % y 20,9 % por debajo de lo esperado en mujeres y hombres, respectivamente. Las circulatorias y las externas superaron sus tendencias estimadas y la desviación del total, mientras que el cáncer se mantuvo cerca de lo esperado. El alto ajuste de las circulatorias respalda mejor su tendencia histórica; las desviaciones de las respiratorias y las externas requieren mayor cautela debido al menor ajuste de sus modelos.
 
-Estos resultados deben leerse con cuidado. Las tasas estandarizadas eliminan el efecto del tamaño y de la estructura por edad de la población, pero la población proviene de estimaciones del INEC, las tendencias se estimaron solo con el año como variable y 2024 podría estar levemente incompleto. Por ello, las diferencias entre lo observado y lo esperado no pueden atribuirse exclusivamente a la pandemia.
+Estos resultados deben interpretarse con cautela: las tasas utilizan estimaciones poblacionales del INEC, las regresiones consideran únicamente el año y su ajuste varía según causa y sexo. Un $R^2$ elevado no garantiza proyecciones precisas. Además, 2024 podría estar incompleto y las desviaciones observadas no pueden atribuirse exclusivamente a la pandemia.
 
 ## Conclusiones
 El objetivo era identificar qué causas de muerte ganaron o perdieron importancia en Costa Rica entre 2005 y 2024, según sexo. Los resultados muestran que la composición de las defunciones cambió, y que esos cambios no fueron iguales en todas las causas. Con tasas estandarizadas por edad, la mortalidad total bajaba antes de la pandemia, por lo que el aumento en el número de defunciones se debe al crecimiento y al envejecimiento de la población.
 
-Las enfermedades circulatorias perdieron participación antes de la pandemia (del 29,2% en 2005 al 25,6% en 2019), pero en 2024 la recuperaron (27,9 %) y su tasa superó lo esperado según la tendencia previa, en ambos sexos. El cáncer mantuvo una participación estable (22,6 % y 22,7%) y su tasa siguió la tendencia esperada, por lo que su menor participación en 2024 (21,0%) responde al aumento de otras causas y no a un cambio propio. Las enfermedades respiratorias fueron la causa que más peso ganaba antes de la pandemia (su tasa bajaba solo 0,4 % anual en mujeres y 0,7 % en hombres, más lento que el total), pero fueron la principal pérdida después: pasaron del 9,2 % en 2019 al 6,7% en 2024, y en 2024 su tasa fue de 41,5 por 100 000 hombres frente a 52,5 esperada, y de 25,9 por 100 000 mujeres frente a 37,7. Las causas externas recuperaron su participación previa a la pandemia.
+Las circulatorias perdieron participación antes de la pandemia (del 29,2 % en 2005 al 25,6 % en 2019), pero la recuperaron en 2024 (27,9 %), superando la tendencia esperada en ambos sexos. El cáncer mantuvo tasas cercanas a su tendencia. Las respiratorias ganaban peso relativo antes de la pandemia, aunque sus regresiones presentaron un bajo ajuste. Posteriormente, registraron la mayor pérdida de participación (del 9,2 % en 2019 al 6,7 % en 2024) y tasas inferiores a las esperadas, comparación que requiere cautela. Las causas externas recuperaron su participación previa a la pandemia.
 
 Por sexo, la diferencia más marcada se da en las causas externas, que en 2024 representaron el 16,0 % de las defunciones masculinas y el 5,7% de las femeninas, cerca de 2,8 veces más. La tasa de los hombres por esta causa pasó de 78,6 por 100 000 en 2020 a 103,1 en 2024, mientras que la de las mujeres se mantuvo entre 20 y 26 por 100 000. Las circulatorias y el cáncer pesan más entre las mujeres.
 
