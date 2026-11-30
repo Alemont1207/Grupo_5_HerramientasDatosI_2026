@@ -12,7 +12,7 @@ Análisis de la evolución de las cinco grandes causas de muerte en Costa Rica (
 |---|---|
 | `cod/` | Scripts de limpieza y metodología, y el informe en Quarto |
 | `data/` | Base de defunciones del INEC (2005–2024), población del INEC (`poblacion_inec.csv`) y bases generadas por los scripts |
-| `info/` | Documentos de apoyo (enunciado, rúbrica, artículos) |
+| `info/` | Documentos de apoyo |
 | `config/` | Lista de paquetes del proyecto |
 | `res/` | Informe final en PDF |
 
@@ -21,7 +21,7 @@ Análisis de la evolución de las cinco grandes causas de muerte en Costa Rica (
 Los archivos se corren en este orden:
 
 1. `cod/00_limpieza_datos.R`: lee `data/Defunciones 2005-2024.sav`, limpia los datos y genera `data/defunciones_limpio.rds` y `data/conteo_crudo.rds`.
-2. `cod/01_metodologia.R`: con `data/poblacion_inec.csv` calcula las tasas estandarizadas por edad, estima las tendencias, compara lo observado con lo esperado y genera en `data/` los resultados que usa el informe.
+2. `cod/01_metodologia.R`: con `data/poblacion_inec.csv` calcula las tasas estandarizadas por edad, estima las tendencias y su bondad de ajuste (R²), compara lo observado con lo esperado y genera en `data/` los resultados que usa el informe.
 3. `cod/Grupo_5_HerramientasDatosI_2026.qmd`: genera el informe en PDF.
 
 Pasos:
